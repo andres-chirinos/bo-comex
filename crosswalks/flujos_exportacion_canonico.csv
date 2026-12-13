@@ -1,0 +1,8 @@
+source_code,target_code,valid_from,valid_to,cardinality,weight,rule_ref
+1 EXPORTACIONES,EXP,1992-01-01,,N:1,,/rules/armonizacion_codigos_ine.md
+1EXPORTACIONES,EXP,1992-01-01,,N:1,,/rules/armonizacion_codigos_ine.md
+2 REEXPORTACIONES,REEXP,1992-01-01,,N:1,,/rules/armonizacion_codigos_ine.md
+2REEXPORTACIONES,REEXP,1992-01-01,,N:1,,/rules/armonizacion_codigos_ine.md
+3 EFECTOS PRESONALES,EFECTOS_PERSONALES,1992-01-01,,N:1,,/rules/armonizacion_codigos_ine.md
+3 REEXPORTACIONES,EFECTOS_PERSONALES,1992-01-01,,N:1,,/rules/armonizacion_codigos_ine.md
+3EFCTOS PERSONALES,EFECTOS_PERSONALES,1992-01-01,,N:1,,/rules/armonizacion_codigos_ine.md

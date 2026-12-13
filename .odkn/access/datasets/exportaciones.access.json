@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.4",
+  "concept_id": "datasets/exportaciones",
+  "resources": [
+    {
+      "id": "exportaciones-parquet-2025",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "exportaciones/2025.parquet",
+      "contract_ref": "datasets/exportaciones.odcs.yaml",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 20971520
+    }
+  ]
+}

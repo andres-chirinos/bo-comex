@@ -1,0 +1,258 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "gestion",
+      "type": "integer",
+      "description": "Año de registro de la importación (1992–2026; 2026 parcial enero–marzo).",
+      "constraints": {
+        "required": true,
+        "minimum": 1992,
+        "maximum": 2026
+      }
+    },
+    {
+      "name": "mes",
+      "type": "integer",
+      "description": "Mes de registro de la importación (1 a 12).",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 12
+      }
+    },
+    {
+      "name": "aduana",
+      "type": "integer",
+      "description": "Código de la administración aduanera de ingreso o despacho.",
+      "constraints": {
+        "required": true,
+        "minimum": 100,
+        "maximum": 999
+      }
+    },
+    {
+      "name": "desadu",
+      "type": "string",
+      "description": "Nombre de la aduana de nacionalización o despacho (interiores, fronterizas, aeropuertos y zonas francas).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "depto",
+      "type": "integer",
+      "description": "Código numérico INE del departamento boliviano de destino de la mercancía (1–9 departamentos; 10 no especificado).",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 10
+      },
+      "concept": "https://datos.gob.bo/concept/departamentos"
+    },
+    {
+      "name": "desdepto",
+      "type": "string",
+      "description": "Nombre del departamento boliviano de destino.",
+      "constraints": {
+        "required": true
+      },
+      "concept": "https://datos.gob.bo/concept/departamentos"
+    },
+    {
+      "name": "via",
+      "type": "integer",
+      "description": "Código de la vía aduanera de ingreso al territorio nacional.",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 999
+      }
+    },
+    {
+      "name": "desvia",
+      "type": "string",
+      "description": "Descripción de la vía aduanera de ingreso.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "medio",
+      "type": "integer",
+      "description": "Código numérico del modo o medio de transporte internacional de ingreso (0–11).",
+      "constraints": {
+        "required": true,
+        "minimum": 0,
+        "maximum": 11
+      }
+    },
+    {
+      "name": "desmed",
+      "type": "string",
+      "description": "Descripción del medio de transporte (Aéreo, Carretero, Férreo, Fluvial, Ductos, etc.).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "pais",
+      "type": "integer",
+      "description": "Código numérico INE del país de origen o procedencia.",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 999
+      },
+      "concept": "http://www.wikidata.org/entity/Q6256"
+    },
+    {
+      "name": "despai",
+      "type": "string",
+      "description": "Nombre del país de procedencia u origen de la mercancía.",
+      "constraints": {
+        "required": true
+      },
+      "concept": "http://www.wikidata.org/entity/Q6256"
+    },
+    {
+      "name": "deszon",
+      "type": "string",
+      "description": "Zona geográfica o denominación regional del país de origen.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "nandina",
+      "type": "integer",
+      "description": "Código arancelario de la nomenclatura NANDINA a 10 dígitos almacenado como entero sin ceros a la izquierda.",
+      "constraints": {
+        "required": true,
+        "minimum": 100000000,
+        "maximum": 9999999999
+      },
+      "concept": "https://datos.gob.bo/concept/nandina"
+    },
+    {
+      "name": "desnan",
+      "type": "string",
+      "description": "Descripción de la subpartida arancelaria NANDINA (presenta 5 registros nulos en la serie histórica)."
+    },
+    {
+      "name": "gcer3",
+      "type": "string",
+      "description": "Código Clasificación por Grandes Categorías Económicas (GCE Rev. 3).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "desgce",
+      "type": "string",
+      "description": "Descripción según Grandes Categorías Económicas (GCE Rev. 3).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "cuode",
+      "type": "string",
+      "description": "Código Clasificación según Uso o Destino Económico (CUODE).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "descuo",
+      "type": "string",
+      "description": "Descripción según Uso o Destino Económico (Bienes de Consumo, Materias Primas, Bienes de Capital, Combustibles).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "ciiur3",
+      "type": "string",
+      "description": "Código Clasificación Industrial Internacional Uniforme (CIIU Rev. 3).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "desciiu",
+      "type": "string",
+      "description": "Descripción de la rama económica según CIIU Rev. 3.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "cucir3",
+      "type": "string",
+      "description": "Código Clasificación Uniforme para el Comercio Internacional (CUCI Rev. 3).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "descuci",
+      "type": "string",
+      "description": "Descripción según CUCI Rev. 3.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "peso_bruto_kg",
+      "type": "integer",
+      "description": "Peso bruto de la mercancía importada en kilogramos.",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      },
+      "unit": "kg",
+      "rdfType": "wd:Q11570"
+    },
+    {
+      "name": "valor_fob_sus",
+      "type": "integer",
+      "description": "Valor de la importación en dólares estadounidenses ($us FOB).",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      },
+      "unit": "USD",
+      "rdfType": "wd:Q4917"
+    },
+    {
+      "name": "valor_cif_sus",
+      "type": "integer",
+      "description": "Valor de la importación en dólares estadounidenses ($us CIF).",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      },
+      "unit": "USD",
+      "rdfType": "wd:Q4917"
+    },
+    {
+      "name": "valor_cif_bs",
+      "type": "number",
+      "description": "Valor de la importación liquidado en moneda nacional (Bolivianos CIF).",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      },
+      "unit": "BOB",
+      "rdfType": "wd:Q200737"
+    },
+    {
+      "name": "gravamen_aduanero_bs",
+      "type": "integer",
+      "description": "Monto del Gravamen Arancelario aduanero determinado en Bolivianos (Bs.). Admite valores nulos (4.504 registros) y ajustes negativos por rectificación aduanera.",
+      "unit": "BOB",
+      "rdfType": "wd:Q200737"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+name: bo-comex-crosswalks
+title: Crosswalks de Armonización de Comercio Exterior de Bolivia
+resources:
+  - name: departamentos_ine_iso3166
+    path: departamentos_ine_iso3166.csv
+    format: csv
+    mediatype: text/csv
+    schema: departamentos_ine_iso3166.schema.json
+  - name: flujos_exportacion_canonico
+    path: flujos_exportacion_canonico.csv
+    format: csv
+    mediatype: text/csv
+    schema: flujos_exportacion_canonico.schema.json

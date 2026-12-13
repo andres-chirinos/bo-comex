@@ -1,0 +1,23 @@
+name: bo-comex-clasificaciones
+title: Clasificaciones Oficiales de Comercio Exterior de Bolivia (INE)
+resources:
+  - name: departamentos
+    path: departamentos.csv
+    format: csv
+    mediatype: text/csv
+    schema: departamentos.schema.json
+  - name: medios_transporte
+    path: medios_transporte.csv
+    format: csv
+    mediatype: text/csv
+    schema: medios_transporte.schema.json
+  - name: secciones_sa
+    path: secciones_sa.csv
+    format: csv
+    mediatype: text/csv
+    schema: secciones_sa.schema.json
+  - name: sectores_tnt
+    path: sectores_tnt.csv
+    format: csv
+    mediatype: text/csv
+    schema: sectores_tnt.schema.json

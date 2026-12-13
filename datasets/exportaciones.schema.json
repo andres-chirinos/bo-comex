@@ -1,0 +1,274 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "gestion",
+      "type": "integer",
+      "description": "Año de registro de la exportación (1992–2026; 2026 parcial enero–marzo).",
+      "constraints": {
+        "required": true,
+        "minimum": 1992,
+        "maximum": 2026
+      }
+    },
+    {
+      "name": "mes",
+      "type": "integer",
+      "description": "Mes de registro de la exportación (1 a 12).",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 12
+      }
+    },
+    {
+      "name": "flujo",
+      "type": "string",
+      "description": "Tipo de flujo comercial aduanero (exportaciones definitivas, reexportaciones, efectos personales; presenta deriva tipográfica histórica).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "nandina",
+      "type": "integer",
+      "description": "Código arancelario de la nomenclatura NANDINA a 10 dígitos almacenado como entero sin ceros a la izquierda.",
+      "constraints": {
+        "required": true,
+        "minimum": 100000000,
+        "maximum": 9999999999
+      },
+      "concept": "https://datos.gob.bo/concept/nandina"
+    },
+    {
+      "name": "desnan",
+      "type": "string",
+      "description": "Descripción de la subpartida arancelaria NANDINA.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "cap",
+      "type": "integer",
+      "description": "Capítulo arancelario del Sistema Armonizado (2 dígitos).",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 99
+      },
+      "concept": "https://datos.gob.bo/concept/nandina"
+    },
+    {
+      "name": "descap",
+      "type": "string",
+      "description": "Descripción del capítulo arancelario del Sistema Armonizado.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "secc",
+      "type": "integer",
+      "description": "Sección del Sistema Armonizado (incluye secciones especiales INE 22–23).",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 23
+      },
+      "concept": "https://datos.gob.bo/concept/nandina"
+    },
+    {
+      "name": "dessec",
+      "type": "string",
+      "description": "Descripción de la sección del Sistema Armonizado.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "pais",
+      "type": "integer",
+      "description": "Código numérico INE del país de destino de la exportación.",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 999
+      },
+      "concept": "http://www.wikidata.org/entity/Q6256"
+    },
+    {
+      "name": "despais",
+      "type": "string",
+      "description": "Nombre del país de destino de la exportación.",
+      "constraints": {
+        "required": true
+      },
+      "concept": "http://www.wikidata.org/entity/Q6256"
+    },
+    {
+      "name": "area",
+      "type": "integer",
+      "description": "Código de área económica o bloque de integración comercial.",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 99
+      }
+    },
+    {
+      "name": "desarea",
+      "type": "string",
+      "description": "Descripción del bloque comercial o área económica (ej. ALADI, CAN, MERCOSUR, Unión Europea).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "medi",
+      "type": "integer",
+      "description": "Código numérico del modo o medio de transporte internacional de salida.",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 11
+      }
+    },
+    {
+      "name": "desmedi",
+      "type": "string",
+      "description": "Descripción del modo de transporte (Carretero, Férreo, Aéreo, Fluvial, Ductos, etc.).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "viasal",
+      "type": "integer",
+      "description": "Código de la vía o corredor aduanero de salida del territorio nacional.",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 999
+      }
+    },
+    {
+      "name": "desvia",
+      "type": "string",
+      "description": "Descripción de la vía aduanera de salida.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "depart",
+      "type": "integer",
+      "description": "Código numérico INE del departamento boliviano de origen de la mercancía (1–9 departamentos; 10 reservado/no especificado).",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 10
+      },
+      "concept": "https://datos.gob.bo/concept/departamentos"
+    },
+    {
+      "name": "desdep",
+      "type": "string",
+      "description": "Nombre del departamento boliviano de origen (La Paz, Santa Cruz, Potosí, etc.).",
+      "constraints": {
+        "required": true
+      },
+      "concept": "https://datos.gob.bo/concept/departamentos"
+    },
+    {
+      "name": "cuci3",
+      "type": "string",
+      "description": "Código Clasificación Uniforme para el Comercio Internacional (CUCI Rev. 3). Nulo en la partición preliminar 2026."
+    },
+    {
+      "name": "descuci3",
+      "type": "string",
+      "description": "Descripción del grupo de productos según CUCI Rev. 3.",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "gce3",
+      "type": "string",
+      "description": "Código Clasificación por Grandes Categorías Económicas (GCE Rev. 3). Nulo en la partición preliminar 2026."
+    },
+    {
+      "name": "desgce3",
+      "type": "string",
+      "description": "Descripción según Grandes Categorías Económicas (GCE Rev. 3).",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "ciiur3",
+      "type": "string",
+      "description": "Código Clasificación Industrial Internacional Uniforme (CIIU Rev. 3). Nulo en 2020 y en la partición preliminar 2026."
+    },
+    {
+      "name": "desciiu3",
+      "type": "string",
+      "description": "Descripción de la rama de actividad según CIIU Rev. 3. Nulo en la partición 2020."
+    },
+    {
+      "name": "clact",
+      "type": "string",
+      "description": "Clasificación de gran actividad económica de origen. Nulo en la partición 2020."
+    },
+    {
+      "name": "codact2",
+      "type": "string",
+      "description": "Código de subactividad económica de exportación. Nulo en la partición 2020."
+    },
+    {
+      "name": "desact2",
+      "type": "string",
+      "description": "Descripción de subactividad económica de exportación. Nulo en la partición 2020."
+    },
+    {
+      "name": "tnt",
+      "type": "integer",
+      "description": "Código numérico de clasificación por sector/producto (Tradicional / No Tradicional). Nulo en la partición 2020.",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 34
+      }
+    },
+    {
+      "name": "destnt",
+      "type": "string",
+      "description": "Descripción del sector o producto principal de exportación (Minerales, Hidrocarburos, Soya, Castaña, etc.). Nulo en 2020."
+    },
+    {
+      "name": "cltnt",
+      "type": "string",
+      "description": "Clasificación analítica de exportaciones tradicionales, no tradicionales y efectos personales. Nulo en 2020."
+    },
+    {
+      "name": "peso_neto_kg",
+      "type": "number",
+      "description": "Peso neto de la mercancía exportada en kilogramos. En 2020 aparece bajo el nombre pre-normalizado 'kilnet' con valores nulos.",
+      "constraints": {
+        "minimum": 0
+      },
+      "unit": "kg",
+      "rdfType": "wd:Q11570"
+    },
+    {
+      "name": "valor",
+      "type": "number",
+      "description": "Valor oficial de la exportación en dólares estadounidenses ($us FOB). Nulo en la partición 2020.",
+      "constraints": {
+        "minimum": 0
+      },
+      "unit": "USD",
+      "rdfType": "wd:Q4917"
+    }
+  ]
+}
