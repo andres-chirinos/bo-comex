@@ -1,20 +1,14 @@
----
-type: index
-title: Directorio de Conceptos de Comercio Exterior
-description: Índice de conceptos semánticos y metodológicos del paquete de comercio exterior de Bolivia.
-status: active
-generated:
-  by: "process:okf-cli"
-  at: "2026-11-12T00:00:00Z"
----
+# Conceptos del Dominio
 
-# Directorio de Conceptos de Comercio Exterior
+Este directorio agrupa los conceptos de gobernanza, referencia arancelaria y clasificaciones económicas que dan soporte semántico a las series de comercio exterior de Bolivia:
 
-Este directorio agrupa los conceptos semánticos, metodológicos y de clasificación económica vinculados a las series de comercio exterior de Bolivia:
+* [Términos de Uso, Compromiso y Marco Legal (INE)](terminos_y_marco_legal.md) - Antecedentes normativos del INE (D.L. 14100, CPE, D.S. 23318-A), condiciones de uso y cláusula de atribución obligatoria.
+* [Nomenclatura Arancelaria Común (NANDINA)](nandina.md) - Estructura jerárquica a 10 dígitos de la Comunidad Andina y tratamiento del cero inicial en almacenamiento `int64`.
+* [Clasificaciones Económicas Internacionales](clasificaciones_economicas.md) - Mapeo conceptual y advertencias de calidad para CUCI Rev. 3, GCE Rev. 3, CIIU Rev. 3 y CUODE.
 
-- [Términos de Uso y Marco Legal](terminos_y_marco_legal.md): Antecedentes normativos del INE (D.L. 14100, D.S. 23318-A), términos de compromiso y cláusula de atribución obligatoria.
-- [Exportaciones](exportaciones.md): Marco metodológico, flujo comercial FOB, vías de salida y sectores tradicionales vs. no tradicionales.
-- [Importaciones](importaciones.md): Régimen de internación aduanera, valuación CIF/FOB, recaudación tributaria arancelaria y desglose por CUODE.
-- [Nomenclatura NANDINA](nandina.md): Estructura del clasificador arancelario de la Comunidad Andina y correlación con el Sistema Armonizado.
-- [Balanza Comercial](balanza_comercial.md): Cómputo atestado del saldo comercial y dinámica macroeconómica.
-- [Clasificaciones Económicas](clasificaciones_economicas.md): Mapeo conceptual de CUCI Rev. 3, GCE Rev. 3, CIIU Rev. 3 y CUODE.
+## Navegación Relacionada
+
+* [Conjuntos de Datos](../datasets/index.md) - Microdatos anuales de exportaciones e importaciones (1992–2026).
+* [Clasificaciones Tabulares](../classifications/index.md) - Catálogos normalizados de departamentos, medios de transporte, secciones del SA y sectores TNT.
+* [Computaciones Atestadas](../computations/index.md) - Cálculos reproducibles de balanza comercial y comercio bilateral en DuckDB.
+* [Reglas de Armonización y Calidad](../rules/index.md) - Reglas documentadas sobre deriva histórica, codificación y cobertura de datos.

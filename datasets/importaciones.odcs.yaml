@@ -1,0 +1,231 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: bo-comex-importaciones
+name: Importaciones de Bolivia (1992-2026)
+version: 2.0.0
+status: active
+domain: comercio-exterior
+dataProduct: bo-comex-importaciones
+schema:
+- name: importaciones
+  physicalType: parquet
+  description: Microdatos mensuales de importaciones oficiales de Bolivia (1992-2026) en formato Parquet particionado por
+    gestión, con valores FOB/CIF en USD y Bs., peso bruto en kg y gravamen arancelario en Bs. Cobertura 2026 preliminar (enero-marzo).
+  properties:
+  - name: gestion
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Año de registro de la importación (1992–2026; 2026 parcial enero–marzo).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1992
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 2026
+  - name: mes
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Mes de registro de la importación (1 a 12).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 12
+  - name: aduana
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código de la administración aduanera de ingreso o despacho.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 100
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 999
+  - name: desadu
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Nombre de la aduana de nacionalización o despacho (interiores, fronterizas, aeropuertos y zonas francas).
+  - name: depto
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código numérico INE del departamento boliviano de destino de la mercancía (1–9 departamentos; 10 no especificado).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 10
+  - name: desdepto
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Nombre del departamento boliviano de destino.
+  - name: via
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código de la vía aduanera de ingreso al territorio nacional.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 999
+  - name: desvia
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción de la vía aduanera de ingreso.
+  - name: medio
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código numérico del modo o medio de transporte internacional de ingreso (0–11).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 0
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 11
+  - name: desmed
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción del medio de transporte (Aéreo, Carretero, Férreo, Fluvial, Ductos, etc.).
+  - name: pais
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código numérico INE del país de origen o procedencia.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 999
+  - name: despai
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Nombre del país de procedencia u origen de la mercancía.
+  - name: deszon
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Zona geográfica o denominación regional del país de origen.
+  - name: nandina
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código arancelario de la nomenclatura NANDINA a 10 dígitos almacenado como entero sin ceros a la izquierda.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 100000000
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 9999999999
+  - name: desnan
+    logicalType: string
+    physicalType: string
+    required: false
+    description: Descripción de la subpartida arancelaria NANDINA (presenta 5 registros nulos en la serie histórica).
+  - name: gcer3
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Código Clasificación por Grandes Categorías Económicas (GCE Rev. 3).
+  - name: desgce
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción según Grandes Categorías Económicas (GCE Rev. 3).
+  - name: cuode
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Código Clasificación según Uso o Destino Económico (CUODE).
+  - name: descuo
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción según Uso o Destino Económico (Bienes de Consumo, Materias Primas, Bienes de Capital, Combustibles).
+  - name: ciiur3
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Código Clasificación Industrial Internacional Uniforme (CIIU Rev. 3).
+  - name: desciiu
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción de la rama económica según CIIU Rev. 3.
+  - name: cucir3
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Código Clasificación Uniforme para el Comercio Internacional (CUCI Rev. 3).
+  - name: descuci
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción según CUCI Rev. 3.
+  - name: peso_bruto_kg
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Peso bruto de la mercancía importada en kilogramos.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 0
+  - name: valor_fob_sus
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Valor de la importación en dólares estadounidenses ($us FOB).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 0
+  - name: valor_cif_sus
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Valor de la importación en dólares estadounidenses ($us CIF).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 0
+  - name: valor_cif_bs
+    logicalType: number
+    physicalType: double
+    required: true
+    description: Valor de la importación liquidado en moneda nacional (Bolivianos CIF).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 0
+  - name: gravamen_aduanero_bs
+    logicalType: integer
+    physicalType: int64
+    required: false
+    description: Monto del Gravamen Arancelario aduanero determinado en Bolivianos (Bs.). Admite valores nulos (4.504 registros)
+      y ajustes negativos por rectificación aduanera.
+slaProperties:
+- property: freshness
+  value: P1M
+  unit: ISO8601

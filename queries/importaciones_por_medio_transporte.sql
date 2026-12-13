@@ -1,6 +1,8 @@
 -- Importaciones por Medio de Transporte Internacional (Gestión 2024)
+-- Fuente: Elaboración propia con Base de Datos de Comercio Exterior del Instituto Nacional de Estadística (INE).
 -- Logística de internación de mercancías
-SELECT 
+
+SELECT
     desmed AS medio_transporte,
     COUNT(*) AS total_despachos_aduaneros,
     ROUND(SUM(valor_cif_sus) / 1e6, 2) AS valor_cif_millones_usd,

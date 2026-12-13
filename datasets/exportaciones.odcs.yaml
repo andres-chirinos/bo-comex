@@ -1,0 +1,276 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: bo-comex-exportaciones
+name: Exportaciones de Bolivia (1992-2026)
+version: 2.0.0
+status: active
+domain: comercio-exterior
+dataProduct: bo-comex-exportaciones
+schema:
+- name: exportaciones
+  physicalType: parquet
+  description: 'Microdatos mensuales de exportaciones oficiales de Bolivia (1992-2026) en formato Parquet particionado por
+    gestión, con valor FOB en USD y peso neto en kg. Advertencia: 2020 conserva columna pre-normalizada ''kilnet'' y métricas
+    nulas; 2026 cubre enero-marzo con cuci3/gce3/ciiur3 nulos.'
+  properties:
+  - name: gestion
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Año de registro de la exportación (1992–2026; 2026 parcial enero–marzo).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1992
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 2026
+  - name: mes
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Mes de registro de la exportación (1 a 12).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 12
+  - name: flujo
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Tipo de flujo comercial aduanero (exportaciones definitivas, reexportaciones, efectos personales; presenta
+      deriva tipográfica histórica).
+  - name: nandina
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código arancelario de la nomenclatura NANDINA a 10 dígitos almacenado como entero sin ceros a la izquierda.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 100000000
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 9999999999
+  - name: desnan
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción de la subpartida arancelaria NANDINA.
+  - name: cap
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Capítulo arancelario del Sistema Armonizado (2 dígitos).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 99
+  - name: descap
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción del capítulo arancelario del Sistema Armonizado.
+  - name: secc
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Sección del Sistema Armonizado (incluye secciones especiales INE 22–23).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 23
+  - name: dessec
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción de la sección del Sistema Armonizado.
+  - name: pais
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código numérico INE del país de destino de la exportación.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 999
+  - name: despais
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Nombre del país de destino de la exportación.
+  - name: area
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código de área económica o bloque de integración comercial.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 99
+  - name: desarea
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción del bloque comercial o área económica (ej. ALADI, CAN, MERCOSUR, Unión Europea).
+  - name: medi
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código numérico del modo o medio de transporte internacional de salida.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 11
+  - name: desmedi
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción del modo de transporte (Carretero, Férreo, Aéreo, Fluvial, Ductos, etc.).
+  - name: viasal
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código de la vía o corredor aduanero de salida del territorio nacional.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 999
+  - name: desvia
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción de la vía aduanera de salida.
+  - name: depart
+    logicalType: integer
+    physicalType: int64
+    required: true
+    description: Código numérico INE del departamento boliviano de origen de la mercancía (1–9 departamentos; 10 reservado/no
+      especificado).
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 1
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 10
+  - name: desdep
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Nombre del departamento boliviano de origen (La Paz, Santa Cruz, Potosí, etc.).
+  - name: cuci3
+    logicalType: string
+    physicalType: string
+    required: false
+    description: Código Clasificación Uniforme para el Comercio Internacional (CUCI Rev. 3). Nulo en la partición preliminar
+      2026.
+  - name: descuci3
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción del grupo de productos según CUCI Rev. 3.
+  - name: gce3
+    logicalType: string
+    physicalType: string
+    required: false
+    description: Código Clasificación por Grandes Categorías Económicas (GCE Rev. 3). Nulo en la partición preliminar 2026.
+  - name: desgce3
+    logicalType: string
+    physicalType: string
+    required: true
+    description: Descripción según Grandes Categorías Económicas (GCE Rev. 3).
+  - name: ciiur3
+    logicalType: string
+    physicalType: string
+    required: false
+    description: Código Clasificación Industrial Internacional Uniforme (CIIU Rev. 3). Nulo en 2020 y en la partición preliminar
+      2026.
+  - name: desciiu3
+    logicalType: string
+    physicalType: string
+    required: false
+    description: Descripción de la rama de actividad según CIIU Rev. 3. Nulo en la partición 2020.
+  - name: clact
+    logicalType: string
+    physicalType: string
+    required: false
+    description: Clasificación de gran actividad económica de origen. Nulo en la partición 2020.
+  - name: codact2
+    logicalType: string
+    physicalType: string
+    required: false
+    description: Código de subactividad económica de exportación. Nulo en la partición 2020.
+  - name: desact2
+    logicalType: string
+    physicalType: string
+    required: false
+    description: Descripción de subactividad económica de exportación. Nulo en la partición 2020.
+  - name: tnt
+    logicalType: integer
+    physicalType: int64
+    required: false
+    description: Código numérico de clasificación por sector/producto (Tradicional / No Tradicional). Nulo en la partición
+      2020.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 0
+    - type: library
+      metric: max
+      mustBeLessOrEqualTo: 34
+  - name: destnt
+    logicalType: string
+    physicalType: string
+    required: false
+    description: Descripción del sector o producto principal de exportación (Minerales, Hidrocarburos, Soya, Castaña, etc.).
+      Nulo en 2020.
+  - name: cltnt
+    logicalType: string
+    physicalType: string
+    required: false
+    description: Clasificación analítica de exportaciones tradicionales, no tradicionales y efectos personales. Nulo en 2020.
+  - name: peso_neto_kg
+    logicalType: number
+    physicalType: double
+    required: false
+    description: Peso neto de la mercancía exportada en kilogramos. En 2020 aparece bajo el nombre pre-normalizado 'kilnet'
+      con valores nulos.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 0
+  - name: valor
+    logicalType: number
+    physicalType: double
+    required: false
+    description: Valor oficial de la exportación en dólares estadounidenses ($us FOB). Nulo en la partición 2020.
+    quality:
+    - type: library
+      metric: min
+      mustBeGreaterOrEqualTo: 0
+slaProperties:
+- property: freshness
+  value: P1M
+  unit: ISO8601

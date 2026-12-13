@@ -1,0 +1,11 @@
+code,label,iso_3166_2,valid_from,valid_to,notes
+1,Chuquisaca,BO-H,1992-01-01,,Código INE departamental (exportaciones.depart e importaciones.depto)
+2,La Paz,BO-L,1992-01-01,,Código INE departamental (exportaciones.depart e importaciones.depto)
+3,Cochabamba,BO-C,1992-01-01,,Código INE departamental (exportaciones.depart e importaciones.depto)
+4,Oruro,BO-O,1992-01-01,,Código INE departamental (exportaciones.depart e importaciones.depto)
+5,Potosí,BO-P,1992-01-01,,Código INE departamental (en Parquet figura sin tilde como POTOSI)
+6,Tarija,BO-T,1992-01-01,,Código INE departamental (exportaciones.depart e importaciones.depto)
+7,Santa Cruz,BO-S,1992-01-01,,Código INE departamental (1 fila anómala etiquetada ORURO en exportaciones 2022)
+8,Beni,BO-B,1992-01-01,,Código INE departamental (exportaciones.depart e importaciones.depto)
+9,Pando,BO-N,1992-01-01,,Código INE departamental (exportaciones.depart e importaciones.depto)
+10,Sin Especificar,,1992-01-01,,Sin equivalencia ISO 3166-2 (SIN ESPECIFICAR en EXP 1992-2005; DESCONOCIDO o NO ESPECIFI en IMP 1992-2022)

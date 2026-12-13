@@ -1,0 +1,11 @@
+source_code,target_code,valid_from,valid_to,cardinality,weight,rule_ref
+1,BO-H,1992-01-01,,1:1,,/rules/armonizacion_codigos_ine.md
+2,BO-L,1992-01-01,,1:1,,/rules/armonizacion_codigos_ine.md
+3,BO-C,1992-01-01,,1:1,,/rules/armonizacion_codigos_ine.md
+4,BO-O,1992-01-01,,1:1,,/rules/armonizacion_codigos_ine.md
+5,BO-P,1992-01-01,,1:1,,/rules/armonizacion_codigos_ine.md
+6,BO-T,1992-01-01,,1:1,,/rules/armonizacion_codigos_ine.md
+7,BO-S,1992-01-01,,1:1,,/rules/armonizacion_codigos_ine.md
+8,BO-B,1992-01-01,,1:1,,/rules/armonizacion_codigos_ine.md
+9,BO-N,1992-01-01,,1:1,,/rules/armonizacion_codigos_ine.md
+10,,1992-01-01,,1:0,,/rules/armonizacion_codigos_ine.md

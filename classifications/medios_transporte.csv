@@ -1,0 +1,12 @@
+code,label,valid_from,valid_to,notes
+1,Ferroviario-Marítimo,1992-01-01,,En EXP 2022 figura FERROVIARIO-MARITIMO; en IMP 1992-1995 figura MARITIMA -FERROVIARIA
+2,Carretero-Marítimo,1992-01-01,,En EXP 2022 figura CARRETERO-MARITIMO; en IMP 1992-1995 figura MARITIMA-CARRETERA
+3,Fluvial,1992-01-01,,Vía fluvial (FLUVIAL en EXP e IMP 1992-2026)
+4,Lacustre,1992-01-01,,Vía lacustre (LACUSTRE en EXP 1992-1997 e IMP 1992-2002)
+5,Aérea,1992-01-01,,Vía aérea (AEREA en EXP e IMP 1992-2026; 2 filas con etiqueta OTROS en IMP 1999)
+6,Postal,1992-01-01,,Servicio postal (POSTAL en EXP 1992-1995 e IMP 1992-2026)
+7,Courier,1992-01-01,,Mensajería expresa (COURRIER en EXP 1994-1995 e IMP 1992-2026)
+8,Ferroviaria,1992-01-01,,Vía ferroviaria (FERROVIARIA en EXP e IMP 1992-2026; en IMP 2000 incluye 363 filas MARITIMA -FERROVIARIA)
+9,Carretera,1992-01-01,,Vía carretera (CARRETERA en EXP e IMP 1992-2026; en IMP 1999-2000 incluye variantes de etiqueta)
+10,Ductos,1992-01-01,,Transporte por ductos o tuberías (DUCTOS en EXP 1992-2026 e IMP 1992-2023)
+11,Otra / Intermodal,1992-01-01,,En EXP figura OTRA-INTERMODAL (1992-2026); en IMP figura OTROS (1992-2025). El código anómalo 0 (UEMAETERA) de IMP 2013 queda excluido de la lista canónica
